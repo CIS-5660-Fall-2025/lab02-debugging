@@ -1,5 +1,15 @@
 # lab02-debugging
 
+Debugged shader: https://www.shadertoy.com/view/WcXBDl
+Team member - Alice Liu
+
+# Bugs I corrected
+- syntax error of vec instead of vec2: Shadertoy compiler highlighted the error for me.
+- wrong uv was passed into the raycast function: spheres were centered at the left bottom.
+- wrong aspect ratio division inside raycast: the spheres looked squashed. 
+- wrong reflection direction: I looked at each component making up the color/shading, which was a mix of base material + specular reflection. When I just looked at specular reflection, it looked wrong.
+  I then found that the direction of the reflection's ray was calculated using eye and nor instead of dir and nor. 
+- too few iterations when ray marching: the floor looked pixelated. 
 # Setup 
 
 Create a [Shadertoy account](https://www.shadertoy.com/). Either fork this shadertoy, or create a new shadertoy and copy the code from the [Debugging Puzzle](https://www.shadertoy.com/view/flGfRc).
