@@ -1,5 +1,7 @@
 # lab02-debugging
 
+Link: https://www.shadertoy.com/view/WfXfWl
+
 Team Members: Yichen Huang, Kevin Du
 
 - Declaration of vec2 uv2, I found this bug since it was a compile error that showed me the line, it was a syntax error and I fixed it by correcting the syntax.
