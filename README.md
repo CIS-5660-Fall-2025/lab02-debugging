@@ -1,5 +1,30 @@
 # lab02-debugging
 
+# Report
+- Joanne Li
+- [Shadertoy Link](https://www.shadertoy.com/view/tclfDf)
+- Bugs found:
+1. The syntax error is the easiest to find. Simply changing `vec` to `vec2` fixes the black screen.
+```
+vec2 uv2 = 2.0 * uv - vec2(1.0); // vec -> vec2
+```
+2. First, the whole image was twisted, so there must be a problem in camera. I checked `raycast` and `march`, and found the bug in aspect ratio.
+```
+H *= len * iResolution.x / iResolution.y; // iResolution.x -> iResolution.y
+```
+3. The twist was gone, but it only rendered a part of the image, so I think there's a problem in uv. I thought of the first bug I fixed. I fixed uv2, but it was never used in the following code which is suspicious. So I found that in the call of `raycast`, the code uses the original uv instead of the normalized one. 
+```
+raycast(uv2, dir, eye, ref); // uv -> uv2
+```
+4. The geometry is fixed, so the next problem is material. I read through `computeMaterial` and `sdf3D`, and found the incorrect usage of `reflect`.
+```
+dir = reflect(dir, nor); // eye -> dir
+```
+5. There's a gap between the floor and the spheres when they get really close, and that's because the ray terminates too early in raymarching. I increased the depth of raymarching.
+```
+for(int i = 0; i < 256; ++i) { // 64 -> 256
+```
+
 # Setup 
 
 Create a [Shadertoy account](https://www.shadertoy.com/). Either fork this shadertoy, or create a new shadertoy and copy the code from the [Debugging Puzzle](https://www.shadertoy.com/view/flGfRc).
